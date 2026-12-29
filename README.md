@@ -18,6 +18,10 @@ An applied research prototype for Microsoft Fabric, written like a paper and ful
 | 6 | Power BI · Direct Lake | Framing, SKU guardrails, DirectQuery fallback, DirectLakeBehavior |
 | 7 | Capacity & CU | Smoothing, carry-forward, the four throttling stages |
 | 8 | Security & governance | Workspace roles, dynamic RLS by persona, Purview label inheritance |
+| 9 | Mirroring | Live CDC replication of an operational database into Delta, pause and catch up |
+| 10 | Data Science · MLflow | Experiments, overfitting, model registry, PREDICT batch scoring |
+| 11 | CI/CD | Git integration, Dev → Test → Prod deployment pipelines, deployment rules, approvals |
+| 12 | Copilot & data agents | Grounded vs ungrounded answers, agent instructions and example queries |
 
 **Signature contribution: NDMO × Fabric control map.** Each Saudi NDMO data-management domain is mapped to the Fabric feature that enforces it and the evidence an auditor asks for, with a live readiness score, an auto-generated 90-day plan, and a workload-to-item decision engine.
 

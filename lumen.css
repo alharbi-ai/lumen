@@ -259,3 +259,6 @@ table.ndmo input{width:16px;height:16px}
 .mtx td{text-align:center}.mtx td:first-child{text-align:start}
 .lab table{min-width:0}.lab .tw table{min-width:520px}
 @media(max-width:640px){.stages{grid-template-columns:repeat(2,minmax(0,1fr))}.dag2 .act{min-width:0;flex:1 1 40%}.dag2 i{display:none}}
+.stg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stg3 .card.in{display:grid;gap:4px;align-content:start}
+@media(max-width:640px){.stg3{grid-template-columns:minmax(0,1fr)}}
+.term .tl span,.term .tl small{unicode-bidi:plaintext;text-align:start}

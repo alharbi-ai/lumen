@@ -4,14 +4,13 @@ const {L, esc, fmt} = U;
 const st = (k, d) => (U.st[k] = U.st[k] || d);
 const pill = (t, c = '') => `<span class="pill ${c}">${t}</span>`;
 
-// Shared lab layout: header, internals, live lab, code, interview line, pitfalls.
+// Shared lab layout: header, internals, live lab, code, pitfalls.
 function lab(p, o){
  p.innerHTML = `<div class="ph"><div><span class="kick">${L('Fabric Workbench', 'ورشة Fabric')} · ${o.n}</span><h2>${o.title}</h2><p>${o.lead}</p></div>${o.badge || ''}</div>
  <div class="grid g12"><div class="card"><h3>${L('How it really works', 'كيف تشتغل فعليًا')}</h3><ul class="facts">${o.facts.map(f => `<li>${f}</li>`).join('')}</ul></div>
  <div class="card lab"><h3>${L('Try it', 'جرّبها')} ${pill(L('live simulation', 'محاكاة حيّة'), 'info')}</h3><div id="lab"></div></div></div>
  <div class="grid g21 sec"><div>${o.code.map(c => U.code(...c)).join('<div style="height:12px"></div>')}</div>
- <div class="grid" style="align-content:start"><div class="card say"><h3>${L('Say it in the interview', 'قلها في المقابلة')}</h3><p class="q">“${o.say}”</p></div>
- <div class="card"><h3>${L('Pitfalls I watch for', 'أخطاء أنتبه لها')}</h3><ul class="facts">${o.traps.map(f => `<li>${f}</li>`).join('')}</ul></div></div></div>`;
+ <div class="grid" style="align-content:start"><div class="card"><h3>${L('Pitfalls I watch for', 'أخطاء أنتبه لها')}</h3><ul class="facts">${o.traps.map(f => `<li>${f}</li>`).join('')}</ul></div></div></div>`;
  U.bindCopy(p);
  o.run(p.querySelector('#lab'));
 }
@@ -25,10 +24,14 @@ const LABS0 = [
  ['rti', 'wave', ['Real-Time Intelligence', 'Real-Time Intelligence'], ['Eventstream → Eventhouse (KQL) → Activator alerts, live', 'Eventstream ثم Eventhouse ثم تنبيهات Activator، مباشر']],
  ['directlake', 'pbi', ['Power BI · Direct Lake', 'Power BI · Direct Lake'], ['Framing, guardrails by SKU, DirectQuery fallback', 'التأطير وحدود كل سعة والرجوع إلى DirectQuery']],
  ['capacity', 'gauge', ['Capacity & CU', 'السعة ووحدات CU'], ['Smoothing, carry-forward and the four throttling stages', 'التنعيم والترحيل ومراحل التقييد الأربع']],
- ['govern', 'trust', ['Security & governance', 'الأمان والحوكمة'], ['Workspace roles, RLS by persona, label inheritance', 'أدوار مساحات العمل وRLS حسب المستخدم ووراثة التصنيفات']]
+ ['govern', 'trust', ['Security & governance', 'الأمان والحوكمة'], ['Workspace roles, RLS by persona, label inheritance', 'أدوار مساحات العمل وRLS حسب المستخدم ووراثة التصنيفات']],
+ ['mirror', 'db', ['Mirroring', 'Mirroring'], ['Live CDC replication of an operational DB into Delta, pause and catch up', 'نسخ CDC مباشر لقاعدة تشغيلية إلى Delta، مع إيقاف ولحاق']],
+ ['ds', 'ml', ['Data Science · MLflow', 'علم البيانات · MLflow'], ['Experiments, overfitting, model registry and PREDICT batch scoring', 'التجارب والإفراط في التعلم وسجل النماذج والتنبؤ بالدفعات']],
+ ['cicd', 'build', ['CI/CD · Git & deployment', 'CI/CD · Git والنشر'], ['Dev → Test → Prod with deployment rules and approvals', 'تطوير ثم اختبار ثم إنتاج مع قواعد النشر والموافقات']],
+ ['agent', 'ai', ['Copilot & data agents', 'Copilot ووكلاء البيانات'], ['Grounded vs ungrounded answers, instructions and example queries', 'إجابات مبنية على البيانات مقابل التخمين، والتعليمات والأمثلة']]
 ];
 U.V.wb = p => {
- p.innerHTML = `<div class="hero"><span class="kick">${L('Fabric Workbench', 'ورشة Fabric')}</span><h1>${L('Every Fabric tool, opened up and tested', 'كل أداة في Fabric، مفتوحة ومُجرّبة')}</h1><p class="sub">${L('Eight hands-on labs. Each one explains what the engine does under the hood, lets you break it on purpose, shows the production code, and ends with how I would say it to a hiring panel.', 'ثمانية مختبرات عملية. كل مختبر يشرح وش يسوي المحرك من الداخل، ويخليك تكسره عمدًا، ويعرض كود الإنتاج، ويختم بكيف أقولها قدام لجنة المقابلة.')}</p></div>
+ p.innerHTML = `<div class="hero"><span class="kick">${L('Fabric Workbench', 'ورشة Fabric')}</span><h1>${L('Every Fabric tool, opened up and tested', 'كل أداة في Fabric، مفتوحة ومُجرّبة')}</h1><p class="sub">${L('Twelve hands-on labs. Each one explains what the engine does under the hood, lets you break it on purpose, shows the production code, and lists the pitfalls to avoid.', 'اثنا عشر مختبرًا عمليًا. كل مختبر يشرح وش يسوي المحرك من الداخل، ويخليك تكسره عمدًا، ويعرض كود الإنتاج، والأخطاء اللي لازم تتجنبها.')}</p></div>
  <div class="grid g4 sec">${LABS0.map(([id, ic, n, d], i) => `<a class="card labc" href="#${id}"><span class="ln">${String(i + 1).padStart(2, '0')}</span>${U.I(U.IC[ic])}<b>${L(...n)}</b><span class="note">${L(...d)}</span></a>`).join('')}</div>
  <a class="card sec sigc" href="#sig"><span class="kick">${L('Signature contribution', 'المساهمة المميزة')}</span><h3>${L('NDMO × Fabric control map, and a workload-to-item decision engine', 'خريطة ضوابط NDMO × Fabric، ومحرك قرار يختار الأداة المناسبة')}</h3><p class="note">${L('Built from 8 NDMO assessments I led: every national data-management domain mapped to the Fabric feature that enforces it and the evidence an auditor will ask for.', 'مبنية من 8 تقييمات NDMO قدتها: كل مجال من مجالات إدارة البيانات الوطنية مربوط بميزة Fabric اللي تطبّقه والدليل اللي بيطلبه المدقق.')}</p></a>`;
 };
@@ -55,7 +58,6 @@ spark.sql("VACUUM silver.orders RETAIN 168 HOURS")   # keep 7 days of history
 # Time travel: what did Gold look like before last night's load?
 df_v3 = spark.read.option("versionAsOf", 3).table("silver.orders")
 df_v3.count()`, 'python']],
- say: L('OneLake gives us one copy of the data in an open format. Because every table is Delta, I get ACID per table, time travel for audits and rollback, and any engine can read it, so I spend my time on governance instead of copying data between tools.', 'OneLake يعطينا نسخة وحدة من البيانات بصيغة مفتوحة. ولأن كل جدول Delta، عندي ACID لكل جدول، ورجوع بالزمن للتدقيق والتراجع، وأي محرك يقدر يقرأها. فأصرف وقتي على الحوكمة بدل نسخ البيانات بين الأدوات.'),
  traps: [L('Streaming and frequent small appends create thousands of tiny files; schedule OPTIMIZE.', 'البث والإضافات الصغيرة المتكررة تسوي آلاف الملفات الصغيرة، فجدول OPTIMIZE.'), L('Running VACUUM with short retention silently kills time travel and audit replays.', 'تشغيل VACUUM بمدة احتفاظ قصيرة يقتل الرجوع بالزمن وإعادة التدقيق بدون ما تنتبه.'), L('A shortcut is not a copy: if the source is deleted or its permissions change, the shortcut breaks.', 'الاختصار مو نسخة: إذا انحذف المصدر أو تغيرت صلاحياته، ينكسر الاختصار.')],
  run: box => {
   const S = st('ol', null) || (U.st.ol = {v: 0, log: [{v: 0, op: 'CREATE TABLE', add: ['part-000'], rm: []}], files: {'part-000': {rows: 5000, small: false, live: true, from: 0}}, n: 1, vac: false, at: 0, sc: false});
@@ -110,7 +112,6 @@ src = src.withColumn("_rn", F.row_number().over(w)).where("_rn = 1").drop("_rn")
    .whenMatchedUpdateAll(condition="s.updated_at > t.updated_at")  # ignore stale
    .whenNotMatchedInsertAll()
    .execute())`, 'python']],
- say: L('I treat every Silver load as idempotent: dedupe by key, keep the latest version, update only when the source is newer. Then a failed pipeline can simply be re-run, and duplicates never reach Gold or the CFO’s report.', 'أتعامل مع كل تحميل Silver على إنه آمن لإعادة التشغيل: أزيل التكرار بالمفتاح، وأبقي أحدث نسخة، وأحدّث بس إذا المصدر أحدث. فإذا فشل الخط، أعيد تشغيله وبس، والتكرار ما يوصل لـ Gold ولا لتقرير المدير المالي.'),
  traps: [L('Plain append from Bronze to Silver doubles revenue the first time a source resends a file.', 'الإضافة العادية من Bronze إلى Silver تضاعف الإيرادات أول مرة يعيد المصدر إرسال ملف.'), L('MERGE without a newer-than condition lets late, stale events overwrite fresh data.', 'MERGE بدون شرط "أحدث من" يخلي الأحداث القديمة المتأخرة تكتب فوق البيانات الجديدة.'), L('Trying UPDATE through the SQL endpoint: it is read-only; use Spark or a Warehouse.', 'محاولة UPDATE من نقطة SQL: هي للقراءة فقط، فاستخدم Spark أو Warehouse.')],
  run: box => {
   const base = () => [{id: 101, st: 'paid', amt: 120, at: '10:00'}, {id: 102, st: 'shipped', amt: 80, at: '10:20'}, {id: 103, st: 'paid', amt: 45, at: '10:05'}];
@@ -166,7 +167,6 @@ WHERE modified_at >  '@{activity('LkpOld').output.firstRow.old_wm}'
 
 -- On success only: advance the watermark
 UPDATE ctl.watermark SET last_value = @new_wm WHERE table_name = 'sales.orders';`, 'sql']],
- say: L('My incremental loads are window-based and idempotent: the watermark only moves after a successful copy, and Silver is a MERGE. So when a pipeline fails at 2 a.m., the fix is to re-run it, not to clean up data.', 'التحميل التدريجي عندي مبني على نوافذ وآمن لإعادة التشغيل: الـ Watermark ما يتحرك إلا بعد نسخ ناجح، وSilver يكون MERGE. فإذا فشل خط الساعة 2 الفجر، الحل إني أعيد تشغيله، مو إني أنظف بيانات.'),
  traps: [L('Reading MAX(modified_at) after the copy loses rows that arrived during the copy.', 'قراءة MAX(modified_at) بعد النسخ تضيّع الصفوف اللي وصلت أثناء النسخ.'), L('Updating the watermark in the same step as the copy: a failure skips a window forever.', 'تحديث الـ Watermark بنفس خطوة النسخ: أي فشل يتخطى نافذة للأبد.'), L('Deletes are invisible to a modified_at watermark; use CDC, mirroring or soft-delete flags.', 'الحذف ما يبين في Watermark مبني على modified_at، فاستخدم CDC أو Mirroring أو علامات حذف.')],
  run: box => {
   const S = st('df', {src: 12, wm: '00:00', clock: 0, rows: [], runs: [], fail: false, target: 0});
@@ -221,7 +221,6 @@ BEGIN
     END
   COMMIT TRANSACTION;
 END;`, 'sql']],
- say: L('I pick the Warehouse when the business rule spans tables and must be all-or-nothing, or when the team lives in T-SQL. Both engines store Delta in OneLake, so the choice is about workload and skills, not about where the data sits.', 'أختار الـ Warehouse لما تكون قاعدة العمل على أكثر من جدول ولازم تكون كلها أو لا شي، أو لما الفريق يشتغل بـ T-SQL. المحركين يخزنون Delta في OneLake، فالاختيار يعتمد على نوع الشغل ومهارات الفريق، مو على مكان البيانات.'),
  traps: [L('Assuming Spark writes to two Delta tables are atomic together: they are not.', 'تفترض إن كتابة Spark على جدولين Delta تكون ذرّية مع بعض، وهي مو كذا.'), L('Row-by-row loops in T-SQL: think in sets, use CTAS and MERGE.', 'الحلقات صف بصف في T-SQL: فكّر بالمجموعات، واستخدم CTAS وMERGE.'), L('Defining RLS in the Warehouse and forgetting Direct Lake then falls back to DirectQuery.', 'تعرّف RLS في الـ Warehouse وتنسى إن Direct Lake بعدها يرجع لـ DirectQuery.')],
  run: box => {
   let eng = 'wh', fail = true, inv = 10, orders = [], log = [];
@@ -266,7 +265,6 @@ U.V.rti = p => lab(p, {
 Deliveries
 | make-series m = avg(DeliveryMinutes) on Timestamp from ago(1d) to now() step 5m by City
 | extend anomalies = series_decompose_anomalies(m)`, 'kql']],
- say: L('Batch tells you what happened yesterday; Real-Time Intelligence lets operations act in the next minute. I use Eventstream to land events once, KQL for second-level questions, and Activator so the alert reaches the person who can fix it.', 'الـ Batch يقول لك وش صار أمس؛ Real-Time Intelligence يخلي العمليات تتصرف في الدقيقة الجاية. أستخدم Eventstream عشان أستقبل الأحداث مرة وحدة، وKQL للأسئلة اللي تحتاج جواب بالثواني، وActivator عشان التنبيه يوصل للشخص اللي يقدر يحل المشكلة.'),
  traps: [L('Using Spark Structured Streaming for sub-second dashboards: Eventhouse is cheaper and faster for this.', 'استخدام Spark Structured Streaming للوحات تحت الثانية: Eventhouse أرخص وأسرع لهالشي.'), L('No retention or caching policy: hot cache grows and costs CUs.', 'بدون سياسة احتفاظ أو تخزين مؤقت: الذاكرة الساخنة تكبر وتستهلك CUs.'), L('Alert storms: add a minimum duration and a cooldown to Activator rules.', 'عاصفة تنبيهات: أضف مدة دنيا وفترة تهدئة لقواعد Activator.')],
  run: box => {
   const C = ['Riyadh', 'Jeddah', 'Dammam', 'Makkah'], base = {Riyadh: 28, Jeddah: 31, Dammam: 26, Makkah: 33};
@@ -315,7 +313,6 @@ VAR prev = CALCULATE ( [Revenue], SAMEPERIODLASTYEAR ( dim_date[date] ) )
 RETURN DIVIDE ( cur - prev, prev )`, 'dax'], ['notebook · after the Gold load', `# reframe the model right after Gold is written (semantic-link)
 import sempy.fabric as fabric
 fabric.refresh_dataset("SM Group Performance", refresh_type="full")  # metadata-only for Direct Lake`, 'python']],
- say: L('Direct Lake is only fast if I design for it: optimized V-Ordered Gold tables, row-level security in the semantic model rather than the SQL endpoint, guardrails checked against our SKU, and a reframe right after each Gold load so leaders never see stale numbers.', 'Direct Lake سريع بس إذا صممت له: جداول Gold محسّنة بـ V-Order، وأمان الصفوف في النموذج الدلالي مو في نقطة SQL، ومراجعة الحدود مقابل سعتنا، وإعادة تأطير بعد كل تحميل Gold عشان القيادة ما تشوف أرقام قديمة.'),
  traps: [L('Silent DirectQuery fallback: reports get slow and nobody knows why. Set DirectLakeOnly in production or monitor it.', 'رجوع صامت إلى DirectQuery: التقارير تبطّأ وما أحد يعرف ليش. حط DirectLakeOnly في الإنتاج أو راقبه.'), L('Too many small Parquet files from streaming: you hit the files guardrail.', 'ملفات Parquet صغيرة كثيرة من البث: توصل لحد عدد الملفات.'), L('Turning off automatic updates without scheduling a reframe.', 'إيقاف التحديثات التلقائية بدون جدولة إعادة التأطير.')],
  run: box => {
   const S = st('dl', {sku: 'F64', rows: 900, files: 1200, rls: false, view: false, beh: 'Automatic', ver: 12, framed: 12, auto: false});
@@ -365,7 +362,6 @@ rules:
   - when: still throttling after optimization
     do: scale SKU or split capacity: prod F64 / dev-test F8 with pause schedule
   - chargeback: CU-seconds by workspace -> business unit, monthly`, 'yaml']],
- say: L('I manage capacity like a budget: background jobs are smoothed over 24 hours, so a bad Spark job can quietly eat tomorrow’s headroom. I watch the Metrics app, fix the top CU consumers before buying a bigger SKU, and charge usage back to each business unit.', 'أدير السعة مثل الميزانية: المهام الخلفية تتنعّم على 24 ساعة، فمهمة Spark سيئة تقدر تاكل مساحة بكرا بهدوء. أراقب تطبيق Metrics، وأصلح أكبر المستهلكين قبل ما أشتري سعة أكبر، وأحمّل الاستهلاك على كل وحدة أعمال.'),
  traps: [L('Dev, test and prod on one capacity: a developer’s notebook throttles the CEO’s report.', 'التطوير والاختبار والإنتاج على سعة وحدة: Notebook مطوّر يقيّد تقرير الرئيس التنفيذي.'), L('Scaling up SKU without fixing the job that caused the overage.', 'تكبير السعة بدون إصلاح المهمة اللي سببت الزيادة.'), L('Forgetting that pausing a capacity settles carry-forward as a one-off charge.', 'تنسى إن إيقاف السعة يسدّد الترحيل كتكلفة لمرة وحدة.')],
  run: box => {
   const S = st('cap', {sku: 64, bg: 45, burst: 60, mins: 20});
@@ -407,7 +403,6 @@ dim_entity[entity_code] IN
         sec_user_entity[upn] = USERPRINCIPALNAME ()
     )
 // Group CFO is mapped to every entity in sec_user_entity; no second role needed`, 'dax']],
- say: L('I design access in layers: workspace roles for builders, item permissions and OneLake security for consumers, RLS in the semantic model for business users, and Purview labels so a confidential number stays labeled even after someone exports it to Excel.', 'أصمم الصلاحيات على طبقات: أدوار مساحة العمل للبنّائين، وصلاحيات العناصر وأمان OneLake للمستهلكين، وRLS في النموذج الدلالي لمستخدمي الأعمال، وتصنيفات Purview عشان الرقم السري يبقى مصنّف حتى بعد ما أحد يصدّره لـ Excel.'),
  traps: [L('Giving business users Viewer on the workspace when an app or item share is enough.', 'إعطاء مستخدمي الأعمال Viewer على المساحة كاملة، وتكفيهم مشاركة تطبيق أو عنصر.'), L('RLS does not apply to workspace Admins, Members and Contributors: test as a Viewer.', 'RLS ما ينطبق على Admin وMember وContributor في المساحة، فاختبر بصلاحية Viewer.'), L('Personal workspaces and ungoverned exports undermine labels and PDPL.', 'المساحات الشخصية والتصدير بدون حوكمة يضعفون التصنيفات ونظام حماية البيانات الشخصية.')],
  run: box => {
   const D = [['RET', 'Retail', 'Riyadh', 4.2], ['RET', 'Retail', 'Jeddah', 3.1], ['LOG', 'Logistics', 'Dammam', 2.4], ['LOG', 'Logistics', 'Riyadh', 1.9], ['FIN', 'Finance', 'Riyadh', 0.8], ['HLT', 'Health', 'Jeddah', 2.7]];
@@ -427,6 +422,173 @@ dim_entity[entity_code] IN
    ${lbl === 'Highly Confidential' ? `<p class="note">${L('DLP policy: export to Excel blocked for users outside the Finance group; incident logged in Purview.', 'سياسة DLP: التصدير لـ Excel ممنوع لمن هو خارج مجموعة المالية، والحادثة تتسجل في Purview.')}</p>` : ''}`;
    box.querySelectorAll('[data-w]').forEach(b => b.onclick = () => { who = b.dataset.w; draw(); });
    box.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { lbl = b.dataset.l; draw(); });
+  }
+  draw();
+ }
+});
+
+// ---------------- 9 · Mirroring ----------------
+U.V.mirror = p => lab(p, {
+ n: '09', title: L('Mirroring · an operational database, live in OneLake', 'Mirroring · قاعدة بيانات تشغيلية، مباشرة في OneLake'),
+ lead: L('Change rows in the source database and watch the change feed replicate into a Delta table. Pause replication to build a backlog, then resume.', 'غيّر صفوف في قاعدة البيانات المصدر وشوف تدفق التغييرات ينسخها إلى جدول Delta. أوقف النسخ عشان يتراكم، وبعدها كمّل.'),
+ facts: [L('<b>What it does:</b> continuous, near real-time replication of a database into OneLake as Delta tables, with no pipelines to build.', '<b>وش يسوي:</b> نسخ مستمر وشبه فوري لقاعدة بيانات إلى OneLake كجداول Delta، بدون ما تبني أي خطوط.'),
+  L('<b>Sources:</b> Azure SQL Database, SQL Server, Azure SQL Managed Instance, Cosmos DB, Snowflake, Azure PostgreSQL, Azure Databricks catalogs, and <b>open mirroring</b> for anything that can write change files.', '<b>المصادر:</b> Azure SQL Database وSQL Server وAzure SQL Managed Instance وCosmos DB وSnowflake وAzure PostgreSQL وكتالوجات Azure Databricks، و<b>Open Mirroring</b> لأي نظام يقدر يكتب ملفات تغييرات.'),
+  L('<b>Output:</b> a mirrored database item with a SQL analytics endpoint and Delta tables that Spark, Warehouse queries and Direct Lake read directly.', '<b>الناتج:</b> عنصر قاعدة بيانات منسوخة فيه نقطة SQL تحليلية وجداول Delta، يقرأها Spark واستعلامات الـ Warehouse وDirect Lake مباشرة.'),
+  L('<b>Cost model:</b> replication compute is not charged to your capacity and mirroring storage is free up to a limit tied to the SKU; querying the data uses CUs as usual.', '<b>التكلفة:</b> معالجة النسخ ما تنحسب على سعتك، وتخزين المرايا مجاني لحد مرتبط بالسعة؛ أما الاستعلام على البيانات فيستهلك CUs عادي.'),
+  L('<b>Prerequisites</b> differ by source (for example CDC or change tracking enabled, primary keys, network access through a gateway or private endpoint).', '<b>المتطلبات</b> تختلف حسب المصدر (مثل تفعيل CDC أو Change Tracking، ووجود مفاتيح أساسية، والوصول للشبكة عبر بوابة أو Private Endpoint).')],
+ code: [['silver_from_mirror.sql', `-- Mirrored tables are read-only Delta; build Silver/Gold on top of them.
+-- Cross-item query from a Warehouse in the same workspace:
+CREATE VIEW gold.v_open_orders AS
+SELECT o.order_id, o.branch_id, o.amount, b.region
+FROM   [mir_pos_sql].[dbo].[orders]   AS o     -- mirrored database
+JOIN   [wh_ref].[dbo].[dim_branch]    AS b ON b.branch_id = o.branch_id
+WHERE  o.status IN ('placed', 'preparing');`, 'sql']],
+ traps: [L('Tables without primary keys or with unsupported data types are skipped; check the replication status per table.', 'الجداول بدون مفاتيح أساسية أو بأنواع بيانات غير مدعومة تُتخطى، فراجع حالة النسخ لكل جدول.'), L('Mirroring copies data, not business logic: still model Silver and Gold on top.', 'Mirroring ينسخ البيانات مو منطق العمل: لازم تبني Silver وGold فوقها.'), L('Do not point heavy BI directly at the operational source "because it is live": that is what the mirror is for.', 'لا توجّه تقارير ثقيلة على المصدر التشغيلي "لأنه مباشر": هذا دور المرآة.')],
+ run: box => {
+  const S = st('mir', {src: [], mir: [], q: [], paused: false, seq: 0, lagMs: 0});
+  if(!S.src.length){ for(let i = 1; i <= 6; i++){ const r = {id: 700 + i, st: 'placed', amt: 40 + i * 15}; S.src.push({...r}); S.mir.push({...r}); } }
+  const ev = (op, r) => { S.seq++; S.q.push({op, r: {...r}, lsn: '0x' + (4096 + S.seq).toString(16).toUpperCase(), at: Date.now()}); };
+  const apply = () => { if(S.paused) return; const now = Date.now(); const ready = S.q.filter(e => now - e.at > 700); ready.forEach(e => { const i = S.mir.findIndex(m => m.id === e.r.id); if(e.op === 'DELETE'){ if(i >= 0) S.mir.splice(i, 1); } else if(i >= 0) S.mir[i] = {...e.r}; else S.mir.push({...e.r}); }); if(ready.length) S.lagMs = Math.round(now - ready[ready.length - 1].at); S.q = S.q.filter(e => !ready.includes(e)); };
+  function draw(){
+   const t = (rows, hl) => `<table><tr><th>order_id</th><th>status</th><th class="num">amount</th></tr>${rows.slice().sort((a, b) => a.id - b.id).map(r => `<tr${hl && hl.has(r.id) ? ' class="hl info"' : ''}><td class="mono">${r.id}</td><td>${r.st}</td><td class="num">${r.amt}</td></tr>`).join('')}</table>`;
+   const pend = new Set(S.q.map(e => e.r.id)), lag = S.q.length ? Math.round((Date.now() - S.q[0].at) / 1000) : 0;
+   box.innerHTML = `<div class="btns"><button type="button" data-a="ins">INSERT</button><button type="button" data-a="upd">UPDATE</button><button type="button" data-a="del">DELETE</button><label class="toggle"><input type="checkbox" id="pz" ${S.paused ? 'checked' : ''}> ${L('Pause replication', 'أوقف النسخ')}</label></div>
+   <div class="grid g2" style="margin-top:12px"><div><div class="mini-h">SQL Server · dbo.orders (${L('source', 'المصدر')})</div>${t(S.src, pend)}</div><div><div class="mini-h">mir_pos_sql · Delta (OneLake)</div>${t(S.mir)}</div></div>
+   <div class="out">${L('Change feed backlog', 'التغييرات المعلّقة')}: <b>${S.q.length}</b> · ${L('replication lag', 'تأخر النسخ')}: <b>${S.q.length ? lag + ' s' : '< 1 s'}</b> · ${L('rows', 'الصفوف')} ${S.src.length} / ${S.mir.length} ${S.src.length === S.mir.length && !S.q.length ? pill(L('in sync', 'متزامن'), 'ok') : pill(S.paused ? L('paused', 'متوقف') : L('catching up', 'يلحق'), 'warn')}</div>
+   <div class="term" style="margin-top:10px">${S.q.slice(-5).reverse().map(e => `<div class="tl"><span>${e.lsn} ${e.op} order_id=${e.r.id}${e.op === 'UPDATE' ? ' status=' + e.r.st : ''}</span></div>`).join('') || `<div class="tl"><span class="mut">${L('No pending changes.', 'ما فيه تغييرات معلّقة.')}</span></div>`}</div>`;
+   box.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { const a = b.dataset.a; if(a === 'ins'){ const r = {id: 700 + S.src.length + S.seq + 1, st: 'placed', amt: 25 + Math.round(Math.random() * 200)}; S.src.push(r); ev('INSERT', r); } else if(a === 'upd' && S.src.length){ const r = S.src[Math.floor(Math.random() * S.src.length)]; r.st = ['preparing', 'delivered', 'refunded'][Math.floor(Math.random() * 3)]; ev('UPDATE', r); } else if(a === 'del' && S.src.length){ const r = S.src.splice(Math.floor(Math.random() * S.src.length), 1)[0]; ev('DELETE', r); } draw(); });
+   box.querySelector('#pz').onchange = e => { S.paused = e.target.checked; draw(); };
+  }
+  draw();
+  const iv = setInterval(() => { const n = S.q.length; apply(); if(n !== S.q.length || n) draw(); }, 500); U.on(() => clearInterval(iv));
+ }
+});
+
+// ---------------- 10 · Data Science ----------------
+U.V.ds = p => lab(p, {
+ n: '10', title: L('Data Science · experiments, registry and PREDICT', 'علم البيانات · التجارب والسجل وPREDICT'),
+ lead: L('Train a demand model with different hyperparameters, compare runs, register the best version and batch-score Gold with it.', 'درّب نموذج توقع طلب بمعاملات مختلفة، وقارن التجارب، وسجّل أفضل إصدار، واستخدمه للتنبؤ على Gold دفعة وحدة.'),
+ facts: [L('<b>Notebooks</b> run on Spark with Python libraries; read Gold tables directly from OneLake.', '<b>الـ Notebooks</b> تشتغل على Spark مع مكتبات Python، وتقرأ جداول Gold مباشرة من OneLake.'),
+  L('<b>Experiments</b> are MLflow-backed items: every run logs parameters, metrics and artifacts; autologging captures them without extra code.', '<b>التجارب (Experiments)</b> عناصر مبنية على MLflow: كل تشغيل يسجّل المعاملات والمقاييس والملفات، والتسجيل التلقائي يلتقطها بدون كود إضافي.'),
+  L('<b>ML models</b> are registered, versioned items, governed like any other Fabric item.', '<b>نماذج ML</b> عناصر مسجّلة ولها إصدارات، وتنحكم مثل أي عنصر ثاني في Fabric.'),
+  L('<b>PREDICT</b> scores at scale with <code>MLFlowTransformer</code> or Spark SQL, writing predictions back to Delta for Power BI.', '<b>PREDICT</b> يتنبأ على نطاق واسع بـ <code>MLFlowTransformer</code> أو Spark SQL، ويكتب التوقعات في Delta عشان Power BI.'),
+  L('<b>SynapseML and semantic link</b> let notebooks use Power BI measures and relationships as features.', '<b>SynapseML وSemantic Link</b> يخلون الـ Notebooks تستخدم مقاييس وعلاقات Power BI كمتغيرات.')],
+ code: [['nb_demand_forecast.py', `import mlflow
+from synapse.ml.predict import MLFlowTransformer
+
+mlflow.set_experiment("exp-demand-forecast")
+mlflow.autolog()
+with mlflow.start_run():
+    model = GradientBoostingRegressor(max_depth=depth, n_estimators=trees).fit(X_train, y_train)
+    mlflow.log_metric("mape", mape(y_test, model.predict(X_test)))
+    mlflow.sklearn.log_model(model, "model", registered_model_name="demand-forecast")
+
+scorer = MLFlowTransformer(inputCols=feature_cols, outputCol="pred_demand",
+                           modelName="demand-forecast", modelVersion=3)
+scorer.transform(spark.read.table("gold.features_daily")) \\
+      .write.mode("overwrite").saveAsTable("gold.pred_demand")`, 'python']],
+ traps: [L('Random train/test split on time series leaks the future; split by date.', 'التقسيم العشوائي للتدريب والاختبار في السلاسل الزمنية يسرّب المستقبل، فقسّم بالتاريخ.'), L('Scoring with "latest" instead of a pinned model version makes reports change without anyone deciding.', 'التنبؤ بـ "أحدث نسخة" بدل إصدار مثبّت يخلي التقارير تتغير بدون قرار من أحد.'), L('No drift monitoring after release: accuracy decays silently.', 'بدون مراقبة انحراف بعد الإطلاق: الدقة تنزل بهدوء.')],
+ run: box => {
+  const S = st('ds', {depth: 4, trees: 200, runs: [], reg: [], scored: null});
+  const mapeOf = (d, t) => { const v = 6.8 + Math.abs(d - 6) * 0.9 + 260 / t + (d > 8 ? (d - 8) * 1.4 : 0); return Math.round(v * 10) / 10; };
+  function draw(){
+   const best = S.runs.slice().sort((a, b) => a.mape - b.mape)[0];
+   box.innerHTML = `<div class="sl"><span>max_depth: <b>${S.depth}</b></span><input type="range" id="dep" min="2" max="12" value="${S.depth}"></div>
+   <div class="sl"><span>n_estimators: <b>${S.trees}</b></span><input type="range" id="tr" min="50" max="600" step="50" value="${S.trees}"></div>
+   <div class="btns"><button type="button" class="pri" data-a="train">▶ ${L('Train run', 'شغّل تدريب')}</button><button type="button" data-a="reg" ${best ? '' : 'disabled'}>${L('Register best run', 'سجّل أفضل تجربة')}</button><button type="button" data-a="score" ${S.reg.length ? '' : 'disabled'}>PREDICT → gold.pred_demand</button></div>
+   <div class="mini-h" style="margin-top:12px">exp-demand-forecast</div>
+   <table><tr><th>run</th><th class="num">max_depth</th><th class="num">n_estimators</th><th class="num">MAPE %</th><th></th></tr>${S.runs.slice(-6).reverse().map(r => `<tr${best && r.id === best.id ? ' class="hl ok"' : ''}><td class="mono">${r.id}</td><td class="num">${r.d}</td><td class="num">${r.t}</td><td class="num">${r.mape}</td><td>${best && r.id === best.id ? pill(L('best', 'الأفضل'), 'ok') : r.d > 8 ? pill(L('overfit', 'إفراط في التعلم'), 'warn') : ''}</td></tr>`).join('') || `<tr><td colspan="5" class="mut">${L('Train a few runs with different settings.', 'شغّل كم تجربة بإعدادات مختلفة.')}</td></tr>`}</table>
+   ${S.reg.length ? `<div class="out">${L('Model registry', 'سجل النماذج')} · demand-forecast: ${S.reg.map((r, i) => `v${i + 1} (MAPE ${r.mape}%)`).join(' · ')}</div>` : ''}
+   ${S.scored ? `<div class="out">✓ ${fmt(S.scored.rows)} ${L('rows scored with', 'صف تم التنبؤ لها بـ')} <b>demand-forecast v${S.scored.v}</b> → gold.pred_demand · ${L('Power BI reads it via Direct Lake', 'Power BI يقرأها عبر Direct Lake')}</div>` : ''}`;
+   box.querySelector('#dep').oninput = e => { S.depth = +e.target.value; box.querySelectorAll('.sl b')[0].textContent = S.depth; };
+   box.querySelector('#tr').oninput = e => { S.trees = +e.target.value; box.querySelectorAll('.sl b')[1].textContent = S.trees; };
+   box.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { const a = b.dataset.a; if(a === 'train') S.runs.push({id: 'run-' + String(S.runs.length + 1).padStart(2, '0'), d: S.depth, t: S.trees, mape: mapeOf(S.depth, S.trees)}); if(a === 'reg' && best) S.reg.push(best); if(a === 'score') S.scored = {v: S.reg.length, rows: 412800}; draw(); });
+  }
+  draw();
+ }
+});
+
+// ---------------- 11 · CI/CD ----------------
+U.V.cicd = p => lab(p, {
+ n: '11', title: L('CI/CD · Git integration and deployment pipelines', 'CI/CD · ربط Git وخطوط النشر'),
+ lead: L('Commit a change in Dev, promote it to Test and Prod, and see what happens with and without deployment rules for data sources.', 'سوِّ تغيير في التطوير، وانقله للاختبار والإنتاج، وشوف وش يصير مع قواعد النشر لمصادر البيانات وبدونها.'),
+ facts: [L('<b>Git integration</b> connects a workspace to Azure DevOps or GitHub; items are serialized as source files (for example TMDL for semantic models, PBIR for reports).', '<b>ربط Git</b> يوصل مساحة العمل بـ Azure DevOps أو GitHub، والعناصر تنحفظ كملفات مصدرية (مثل TMDL للنماذج الدلالية وPBIR للتقارير).'),
+  L('<b>Deployment pipelines</b> promote content across stages (Dev → Test → Prod) and show item-level differences before deploying.', '<b>خطوط النشر</b> تنقل المحتوى بين المراحل (تطوير ← اختبار ← إنتاج)، وتعرض الفروقات لكل عنصر قبل النشر.'),
+  L('<b>Deployment rules</b> swap stage-specific values such as data source connections and parameters, so Prod never points at Dev data.', '<b>قواعد النشر</b> تبدّل القيم الخاصة بكل مرحلة، مثل اتصالات مصادر البيانات والمعاملات، عشان الإنتاج ما يؤشر على بيانات التطوير أبدًا.'),
+  L('<b>Automation:</b> Fabric REST APIs and the open-source <code>fabric-cicd</code> Python library deploy from a release pipeline with approvals.', '<b>الأتمتة:</b> واجهات Fabric REST ومكتبة <code>fabric-cicd</code> مفتوحة المصدر تنشر من خط إصدار فيه موافقات.')],
+ code: [['deploy.py · fabric-cicd', `from fabric_cicd import FabricWorkspace, publish_all_items
+
+ws = FabricWorkspace(
+    workspace_id=os.environ["FABRIC_WS_PROD"],
+    environment="PROD",                       # picks values from parameter.yml
+    repository_directory="./fabric",
+    item_type_in_scope=["Notebook", "DataPipeline", "SemanticModel", "Report"],
+)
+publish_all_items(ws)`, 'python'], ['parameter.yml', `find_replace:
+  - find_value: "lh_retail_dev"          # Dev lakehouse id/name
+    replace_value:
+      TEST: "lh_retail_test"
+      PROD: "lh_retail_prod"`, 'yaml']],
+ traps: [L('Promoting without rules: the Prod report silently reads Dev data.', 'النشر بدون قواعد: تقرير الإنتاج يقرأ بيانات التطوير بدون ما ينتبه أحد.'), L('Editing directly in Prod: the next deployment overwrites the change.', 'التعديل مباشرة في الإنتاج: النشر الجاي يكتب فوق التعديل.'), L('Secrets in notebooks or parameters committed to Git; use Key Vault and workspace identity.', 'الأسرار في الـ Notebooks أو المعاملات المحفوظة في Git؛ استخدم Key Vault وهوية مساحة العمل.')],
+ run: box => {
+  const S = st('ci', {v: {dev: 3, test: 3, prod: 3}, rules: true, src: {dev: 'lh_retail_dev', test: 'lh_retail_test', prod: 'lh_retail_prod'}, log: [], approved: false});
+  const stages = [['dev', L('Development', 'التطوير')], ['test', L('Test', 'الاختبار')], ['prod', L('Production', 'الإنتاج')]];
+  function draw(){
+   box.innerHTML = `<div class="stg3">${stages.map(([k, n], i) => `<div class="card in"><div class="mini-h">${n}</div><b>Report · Sales v${S.v[k]}</b><div class="note mono">source: ${S.src[k]}</div>${k !== 'dev' && S.src[k] === 'lh_retail_dev' ? pill(L('reads DEV data', 'يقرأ بيانات التطوير'), 'bad') : pill(L('correct source', 'المصدر صحيح'), 'ok')}${i < 2 ? `<button type="button" data-d="${k}" style="margin-top:8px">${L('Deploy', 'انشر')} →</button>` : ''}</div>`).join('')}</div>
+   <div class="btns" style="margin-top:10px"><button type="button" data-a="commit">git commit · ${L('change measure', 'تعديل مقياس')}</button><label class="toggle"><input type="checkbox" id="rl" ${S.rules ? 'checked' : ''}> ${L('Deployment rules (data source per stage)', 'قواعد النشر (مصدر لكل مرحلة)')}</label><label class="toggle"><input type="checkbox" id="ap" ${S.approved ? 'checked' : ''}> ${L('Prod approval granted', 'موافقة الإنتاج')}</label><button type="button" class="ghost" data-a="reset">${L('Reset', 'إعادة')}</button></div>
+   <div class="term" style="margin-top:10px">${S.log.slice(-5).reverse().map(l => `<div class="tl"><span>${l}</span></div>`).join('') || `<div class="tl"><span class="mut">${L('Commit a change, then deploy stage by stage.', 'سوِّ تغيير، وبعدها انشر مرحلة مرحلة.')}</span></div>`}</div>`;
+   box.querySelector('[data-a="commit"]').onclick = () => { S.v.dev++; S.log.push(`main@${(0xa3f0 + S.v.dev).toString(16)} · SemanticModel/definition/tables/fact_sales.tmdl (+3 −1)`); draw(); };
+   box.querySelector('[data-a="reset"]').onclick = () => { delete U.st.ci; U.V.cicd(document.getElementById('page')); };
+   box.querySelector('#rl').onchange = e => { S.rules = e.target.checked; draw(); };
+   box.querySelector('#ap').onchange = e => { S.approved = e.target.checked; draw(); };
+   box.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { const from = b.dataset.d, to = from === 'dev' ? 'test' : 'prod';
+    if(to === 'prod' && !S.approved){ S.log.push(`✗ ${L('Deploy to Production blocked: approval required', 'النشر للإنتاج ممنوع: يحتاج موافقة')}`); return draw(); }
+    if(S.v[from] === S.v[to]){ S.log.push(L(`No differences between ${from} and ${to}.`, `ما فيه فروقات بين ${from} و${to}.`)); return draw(); }
+    S.v[to] = S.v[from]; S.src[to] = S.rules ? 'lh_retail_' + to : S.src[from];
+    S.log.push(`✓ ${from} → ${to}: Report, SemanticModel · ${S.rules ? L('rule applied: source = ', 'تم تطبيق القاعدة: المصدر = ') + S.src[to] : L('no rule: source copied as ', 'بدون قاعدة: انتقل المصدر كما هو ') + S.src[to]}`); draw(); });
+  }
+  draw();
+ }
+});
+
+// ---------------- 12 · Copilot & data agents ----------------
+U.V.agent = p => lab(p, {
+ n: '12', title: L('Copilot & data agents · grounded answers, not guesses', 'Copilot ووكلاء البيانات · إجابات مبنية على البيانات، مو تخمين'),
+ lead: L('Ask the same business question to an agent grounded on a certified semantic model and to one pointed at raw tables. Add instructions and example queries and compare.', 'اسأل نفس السؤال لوكيل مبني على نموذج دلالي معتمد، ولوكيل موجّه على جداول خام. أضف تعليمات وأمثلة استعلامات وقارن.'),
+ facts: [L('<b>Fabric data agents</b> answer natural-language questions over Lakehouses, Warehouses, semantic models and KQL databases, generating SQL, DAX or KQL.', '<b>وكلاء بيانات Fabric</b> يجاوبون على أسئلة باللغة الطبيعية فوق Lakehouse وWarehouse والنماذج الدلالية وقواعد KQL، ويولّدون SQL أو DAX أو KQL.'),
+  L('<b>Agent instructions</b> and <b>example queries</b> teach business vocabulary (for example what "revenue" means) and improve accuracy.', '<b>تعليمات الوكيل</b> و<b>أمثلة الاستعلامات</b> تعلّمه مصطلحات العمل (مثل وش معنى "الإيراد") وترفع الدقة.'),
+  L('<b>Security is inherited:</b> the agent queries with the user’s identity, so RLS and permissions still apply.', '<b>الأمان موروث:</b> الوكيل يستعلم بهوية المستخدم، فـ RLS والصلاحيات تنطبق.'),
+  L('<b>Copilot</b> in notebooks, Data Factory, Warehouse and Power BI helps build; agents can be consumed in Copilot Studio and Teams. Requires a paid F capacity and tenant settings enabled.', '<b>Copilot</b> في الـ Notebooks وData Factory والـ Warehouse وPower BI يساعد في البناء، والوكلاء ينستخدمون في Copilot Studio وTeams. يحتاج سعة F مدفوعة وتفعيل إعدادات المستأجر.')],
+ code: [['agent instructions (excerpt)', `# Data agent: "Group Performance"
+sources:
+  - semantic_model: "SM Group Performance"     # certified, RLS enforced
+instructions: |
+  Revenue = [Revenue] measure (net of refunds, excl. VAT). Never sum fact_orders.amount.
+  Fiscal year starts 1 January. "Last month" = previous full calendar month.
+  If a question needs data outside the model, say so instead of guessing.
+example_queries:
+  - question: "Revenue by subsidiary last month"
+    dax: EVALUATE SUMMARIZECOLUMNS(dim_entity[name], "Revenue", CALCULATE([Revenue], DATEADD(dim_date[date], -1, MONTH)))`, 'yaml']],
+ traps: [L('Pointing agents at raw Bronze/Silver tables: they will sum the wrong column with confidence.', 'توجيه الوكلاء على جداول Bronze/Silver الخام: بيجمعون العمود الغلط وهم واثقين.'), L('No evaluation set: measure accuracy against certified numbers before rollout.', 'بدون مجموعة تقييم: قِس الدقة مقابل الأرقام المعتمدة قبل الإطلاق.'), L('Assuming the agent bypasses security: it does not, so test with real user personas.', 'تفترض إن الوكيل يتجاوز الأمان: ما يتجاوزه، فاختبر بمستخدمين حقيقيين.')],
+ run: box => {
+  const S = st('ag', {src: 'raw', ins: false, q: 0});
+  const QS = [[L('What was revenue last month?', 'كم كان الإيراد الشهر الماضي؟'), 18.42], [L('Which subsidiary grew fastest this quarter?', 'أي شركة تابعة نمت أسرع هالربع؟'), 'Logistics +14.2%'], [L('Revenue in Jeddah last month?', 'كم الإيراد في جدة الشهر الماضي؟'), 5.81]];
+  function answer(){
+   const [q, truth] = QS[S.q], cert = S.src === 'cert';
+   if(cert || S.ins){ const qry = cert ? `EVALUATE ROW("Revenue", CALCULATE([Revenue], DATEADD(dim_date[date], -1, MONTH)))` : `SELECT SUM(net_amount - refund_amount) FROM silver.orders WHERE order_month = DATEADD(month,-1,...) AND vat_excluded = 1`;
+    return {ok: true, a: typeof truth === 'number' ? `SAR ${truth}M` : truth, qry, lang: cert ? 'DAX' : 'SQL', note: cert ? L('Grounded on the certified [Revenue] measure; RLS applied.', 'مبني على مقياس [Revenue] المعتمد، وRLS مطبّق.') : L('Correct because the instructions defined revenue; still not certified.', 'صحيح لأن التعليمات عرّفت الإيراد، لكنه برضو مو معتمد.')}; }
+   return {ok: false, a: typeof truth === 'number' ? `SAR ${(truth * 1.17).toFixed(2)}M` : 'Retail +19.0%', qry: 'SELECT SUM(amount) FROM bronze.orders_raw WHERE ...', lang: 'SQL', note: L('Summed gross amount incl. VAT, refunds and duplicates. Confident and wrong.', 'جمع المبلغ الإجمالي مع الضريبة والمرتجعات والتكرار. واثق وغلط.')};
+  }
+  function draw(){
+   const r = answer();
+   box.innerHTML = `<div class="btns"><button type="button" class="chip" aria-pressed="${S.src === 'raw'}" data-s="raw">${L('Raw tables (Bronze)', 'جداول خام (Bronze)')}</button><button type="button" class="chip" aria-pressed="${S.src === 'cert'}" data-s="cert">${L('Certified semantic model', 'نموذج دلالي معتمد')}</button><label class="toggle"><input type="checkbox" id="ins" ${S.ins ? 'checked' : ''}> ${L('Agent instructions + examples', 'تعليمات وأمثلة للوكيل')}</label></div>
+   <div class="mini-h" style="margin-top:12px">${L('Question', 'السؤال')}</div><div class="btns">${QS.map((x, i) => `<button type="button" class="chip" aria-pressed="${S.q === i}" data-q="${i}">${x[0]}</button>`).join('')}</div>
+   <div class="chat" style="margin-top:12px"><div class="qa-u">${QS[S.q][0]}</div><div class="qa-a${r.ok ? '' : ' refuse'}"><b>${r.a}</b><br><small>${r.note}</small></div></div>
+   <div class="code" style="margin-top:8px"><div class="codeh"><span>${L('Generated', 'المولَّد')} ${r.lang}</span></div><pre>${U.hl(r.qry, r.lang === 'DAX' ? 'dax' : 'sql')}</pre></div>
+   <div class="out">${L('Certified answer', 'الإجابة المعتمدة')}: <b>${typeof QS[S.q][1] === 'number' ? 'SAR ' + QS[S.q][1] + 'M' : QS[S.q][1]}</b> ${r.ok ? pill(L('match', 'مطابقة'), 'ok') : pill(L('mismatch', 'غير مطابقة'), 'bad')}</div>`;
+   box.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { S.src = b.dataset.s; draw(); });
+   box.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { S.q = +b.dataset.q; draw(); });
+   box.querySelector('#ins').onchange = e => { S.ins = e.target.checked; draw(); };
   }
   draw();
  }
